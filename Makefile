@@ -30,14 +30,15 @@ $(BUILD):
 
 # Unit tests, built with the address and undefined behaviour sanitizers,
 # then the daemon tests on a fake backlight.
-# Disable the sanitizers with `make test SANITIZE=` where the platform
-# rejects them.
+# -fno-pie -no-pie: on linux-hardened a PIE lands inside the ASan shadow
+# range. Disable the sanitizers with `make test SANITIZE=` where the
+# platform rejects them.
 test: $(BUILD)/test_logic $(BUILD)/gpd-hotkeysd
 	$(BUILD)/test_logic
 	tests/tests.sh $(BUILD)/gpd-hotkeysd
 
 $(BUILD)/test_logic: tests/test_logic.c src/logic.c include/logic.h | $(BUILD)
-	$(CC) $(CPPFLAGS) $(CFLAGS) -g $(SAN) $(LDFLAGS) -o $@ \
+	$(CC) $(CPPFLAGS) $(CFLAGS) -g -fno-pie -no-pie $(SAN) $(LDFLAGS) -o $@ \
 		tests/test_logic.c src/logic.c -lm
 
 format:
