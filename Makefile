@@ -2,6 +2,7 @@
 # Copyright (c) 2026 Chris <goabonga@pm.me>
 
 CC      ?= cc
+PKG_CONFIG ?= pkg-config
 CFLAGS  ?= -O2
 CFLAGS  += -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude
 PREFIX  ?= /usr/local
@@ -10,8 +11,8 @@ SANITIZE ?= address,undefined
 SOURCES := $(wildcard src/*.c include/*.h tests/*.c)
 BUILD   := build
 
-CPPFLAGS += -D_GNU_SOURCE $(shell pkg-config --cflags libevdev alsa)
-LDLIBS  += $(shell pkg-config --libs libevdev alsa) -lm
+CPPFLAGS += -D_GNU_SOURCE $(shell $(PKG_CONFIG) --cflags libevdev alsa)
+LDLIBS  += $(shell $(PKG_CONFIG) --libs libevdev alsa) -lm
 OBJS    := $(BUILD)/gpd-hotkeysd.o $(BUILD)/logic.o
 SAN     := $(if $(SANITIZE),-fsanitize=$(SANITIZE) -fno-sanitize-recover=all)
 
