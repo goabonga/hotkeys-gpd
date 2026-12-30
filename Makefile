@@ -4,7 +4,9 @@
 CC      ?= cc
 PKG_CONFIG ?= pkg-config
 CFLAGS  ?= -O2
-CFLAGS  += -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude
+# Pass WERROR= to build with warnings only (what a package build does).
+WERROR  ?= -Werror
+CFLAGS  += -std=c11 -Wall -Wextra -Wpedantic $(WERROR) -Iinclude
 PREFIX  ?= /usr/local
 SYSCONFDIR ?= /etc
 SANITIZE ?= address,undefined
