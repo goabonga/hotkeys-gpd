@@ -19,7 +19,7 @@ LDLIBS  += $(shell $(PKG_CONFIG) --libs libevdev alsa) -lm
 OBJS    := $(BUILD)/gpd-hotkeysd.o $(BUILD)/logic.o
 SAN     := $(if $(SANITIZE),-fsanitize=$(SANITIZE) -fno-sanitize-recover=all)
 
-.PHONY: all test format format-check lint clean install
+.PHONY: all test format format-check lint clean install uninstall
 
 all: $(BUILD)/gpd-hotkeysd
 
@@ -61,6 +61,12 @@ install: all
 	install -Dm644 data/gpd-hotkeysd.conf $(DESTDIR)$(SYSCONFDIR)/gpd-hotkeysd.conf
 	install -Dm644 data/90-gpd-hotkeys.rules \
 		$(DESTDIR)$(PREFIX)/lib/udev/rules.d/90-gpd-hotkeys.rules
+
+uninstall:
+	rm -f $(DESTDIR)$(PREFIX)/bin/gpd-hotkeysd
+	rm -f $(DESTDIR)$(PREFIX)/lib/systemd/system/gpd-hotkeysd.service
+	rm -f $(DESTDIR)$(SYSCONFDIR)/gpd-hotkeysd.conf
+	rm -f $(DESTDIR)$(PREFIX)/lib/udev/rules.d/90-gpd-hotkeys.rules
 
 clean:
 	rm -rf $(BUILD)
