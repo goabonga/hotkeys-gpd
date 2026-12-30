@@ -9,6 +9,7 @@ PREFIX  ?= /usr/local
 SYSCONFDIR ?= /etc
 SANITIZE ?= address,undefined
 SOURCES := $(wildcard src/*.c include/*.h tests/*.c)
+HEADERS := $(wildcard include/*.h)
 BUILD   := build
 
 CPPFLAGS += -D_GNU_SOURCE $(shell $(PKG_CONFIG) --cflags libevdev alsa)
@@ -23,7 +24,7 @@ all: $(BUILD)/gpd-hotkeysd
 $(BUILD)/gpd-hotkeysd: $(OBJS)
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 
-$(BUILD)/%.o: src/%.c include/logic.h include/version.h | $(BUILD)
+$(BUILD)/%.o: src/%.c $(HEADERS) | $(BUILD)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
 
 $(BUILD):
@@ -38,7 +39,7 @@ test: $(BUILD)/test_logic $(BUILD)/gpd-hotkeysd
 	$(BUILD)/test_logic
 	tests/tests.sh $(BUILD)/gpd-hotkeysd
 
-$(BUILD)/test_logic: tests/test_logic.c src/logic.c include/logic.h | $(BUILD)
+$(BUILD)/test_logic: tests/test_logic.c src/logic.c $(HEADERS) | $(BUILD)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -g -fno-pie -no-pie $(SAN) $(LDFLAGS) -o $@ \
 		tests/test_logic.c src/logic.c -lm
 
