@@ -24,6 +24,9 @@ make
 and `$(SYSCONFDIR)/gpd-hotkeysd.conf` (default `/etc`), a commented example
 with the default values.
 
+`make uninstall` removes these files. `make help` lists the targets and the
+build options.
+
 ## Service
 
 The unit runs the daemon without root: `DynamicUser=yes` with the groups
